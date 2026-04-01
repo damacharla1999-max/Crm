@@ -1,0 +1,14 @@
+/* Fix for aria-hidden accessibility issues with Material-UI dialogs */
+
+/* Ensure focused elements remain visible when aria-hidden is applied */
+[aria-hidden="true"] *:focus {
+  visibility: visible !important;
+}
+
+/* Allow dialog content to remain accessible */
+.MuiDialog-root[aria-hidden="true"] .MuiDialogContent-root,
+.MuiDialog-root[aria-hidden="true"] .MuiDialogActions-root,
+.MuiDialog-root[aria-hidden="true"] .MuiDialogTitle-root {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
